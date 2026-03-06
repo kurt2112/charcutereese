@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charcutereese | Artistry in Abundance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #02432d;
+            --deep-emerald: #012b1d;
+            --gold: #d4af37;
+            --light-gold: #f1e5ac;
+            --cream: #f9f7f2;
+            --charcoal: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--emerald);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.1em;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(2, 67, 45, 0.7), rgba(2, 67, 45, 0.7)), url('https://images.unsplash.com/photo-1639151525622-f17540266184?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            border-bottom: 5px solid var(--gold);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+        }
+
+        .logo-box {
+            padding: 2rem;
+            border: 2px solid var(--gold);
+            background: rgba(2, 67, 45, 0.4);
+            backdrop-filter: blur(5px);
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--light-gold);
+        }
+
+        /* Collections Section */
+        .section-title {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 5% 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--deep-emerald);
+            border: 1px solid var(--gold);
+            position: relative;
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .image-placeholder {
+            height: 400px;
+            background: #035a3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .content p {
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Ornate Button */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--emerald);
+        }
+
+        footer {
+            background: var(--deep-emerald);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--gold);
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .grid-container { padding: 0 2rem 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <h1>Charcutereese</h1>
+            <p>Artistry in Abundance</p>
+        </div>
+        <a href="#collections" class="btn">Explore the Curation</a>
+    </header>
+
+    <div id="collections" class="section-title">
+        <h2 class="gold-text">The STL Curation</h2>
+        <p>Bespoke boards for the refined palate.</p>
+    </div>
+
+    <main class="grid-container">
+        <!-- Collection Item 1 -->
+        <article class="product-card">
+            <div class="image-placeholder">
+                <span style="opacity: 0.3">THE GRAND CRÜ</span>
+            </div>
+            <div class="content">
+                <h3>The Grand Crü</h3>
+                <p>An opulent spread of reserve cheeses, gold-leaf accents, and rare charcuterie. Our masterpiece for the most distinguished gatherings.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 2 -->
+        <article class="product-card">
+            <div class="image-placeholder">
+                <span style="opacity: 0.3">THE SAINT LOUIS SOCIAL</span>
+            </div>
+            <div class="content">
+                <h3>The Saint Louis Social</h3>
+                <p>Inspired by the Gateway City’s rich history. A sophisticated crowd-pleaser featuring local artisanal pairings.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 3 -->
+        <article class="product-card">
+            <div class="image-placeholder">
+                <span style="opacity: 0.3">THE MIDNIGHT AFFAIR</span>
+            </div>
+            <div class="content">
+                <h3>The Midnight Affair</h3>
+                <p>Designed for the cocktail hour. Bold, smoky flavors and dark fruits that pair perfectly with a midnight pour.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 4 -->
+        <article class="product-card">
+            <div class="image-placeholder">
+                <span style="opacity: 0.3">THE PETITE REESE</span>
+            </div>
+            <div class="content">
+                <h3>The Petite Reese</h3>
+                <p>Intimate elegance. A perfectly balanced selection for two, curated with the same grand artistry in a compact form.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-logo">CHARCUTEREESE</div>
+        <p style="font-size: 0.8rem; opacity: 0.6;">ST. LOUIS, MISSOURI | EST. 2026</p>
+    </footer>
+
+</body>
+</html>
