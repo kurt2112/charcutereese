@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charcutereese | Artistry in Abundance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush: #f2c4bc;
+            --soft-rose: #e8a09a;
+            --sage: #9bb89a;
+            --lavender: #c8bfdf;
+            --petal-cream: #fdf8f5;
+            --mist: #f4f0eb;
+            --charcoal: #2c2c2c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--petal-cream);
+            color: var(--charcoal);
+            font-family: 'Josefin Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .accent-text {
+            color: var(--soft-rose);
+        }
+
+        /* Botanical Divider Utility */
+        .botanical-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .botanical-divider svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--sage);
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(253, 248, 245, 0.8), rgba(253, 248, 245, 0.6)), url('https://images.unsplash.com/photo-1639151525622-f17540266184?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            border-bottom: 1px solid var(--blush);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 1px solid var(--blush);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .logo-box {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--white);
+            margin-bottom: 2rem;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+            font-weight: 300;
+        }
+
+        header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--soft-rose);
+        }
+
+        /* Collections Section */
+        .section-title {
+            text-align: center;
+            padding: 6rem 1rem 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: 0 8% 8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--blush);
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(242, 196, 188, 0.15);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(242, 196, 188, 0.3);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--blush);
+        }
+
+        .product-card:nth-child(2)::before { background: var(--sage); }
+        .product-card:nth-child(3)::before { background: var(--lavender); }
+        .product-card:nth-child(4)::before { background: var(--soft-rose); }
+
+        .image-placeholder {
+            height: 350px;
+            background: var(--mist);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .flower-icon {
+            font-size: 4rem;
+            opacity: 0.2;
+            color: var(--charcoal);
+        }
+
+        .content {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .content p {
+            font-size: 1rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Sharp Button */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2.5rem;
+            border: 1px solid var(--soft-rose);
+            color: var(--soft-rose);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            transition: all 0.4s;
+        }
+
+        .btn:hover {
+            background: var(--soft-rose);
+            color: var(--white);
+        }
+
+        .btn-hero {
+            border-color: var(--charcoal);
+            color: var(--charcoal);
+            background: transparent;
+        }
+
+        .btn-hero:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--mist);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--blush);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+        }
+
+        .floral-strip {
+            color: var(--sage);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .grid-container { padding: 0 2rem 5rem; }
+            .logo-box { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <h1>Charcutereese</h1>
+            <div class="botanical-divider">
+                <svg viewBox="0 0 24 24"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C8,6.45 7,6.7 6.18,7C5.12,7.38 4.21,7.84 3.42,8.39C5.17,9.65 5.87,14 4,15C2.76,15.66 1,14.34 1,12C1,9 5.14,5.34 11,5C15,4.76 19,6 19,6C19,6 15,10 11,10C10,10 9,9.5 9,9C9,8.5 10,8 11,8C12,8 13,8.5 13,9C13,9.5 12,10 11,10"></path></svg>
+            </div>
+            <p>Artistry in Abundance</p>
+        </div>
+        <a href="#collections" class="btn btn-hero">The Collection</a>
+    </header>
+
+    <div id="collections" class="section-title">
+        <div class="botanical-divider" style="margin-bottom: 0;">
+            <span style="color: var(--lavender)">✿</span>
+            <span style="color: var(--sage)">🌿</span>
+            <span style="color: var(--blush)">✿</span>
+        </div>
+        <h2 class="accent-text">The STL Curation</h2>
+        <p>Bespoke boards for the refined palate.</p>
+    </div>
+
+    <main class="grid-container">
+        <!-- Collection Item 1 -->
+        <article class="product-card">
+            <div class="image-placeholder">
+                <span class="flower-icon">✿</span>
+            </div>
+            <div class="content">
+                <h3>The Grand Crü</h3>
+                <p>An opulent spread of reserve cheeses, petal-pressed accents, and rare charcuterie. Our flagship for distinguished gatherings.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 2 -->
+        <article class="product-card">
+            <div class="image-placeholder" style="background-color: #f7f9f7;">
+                <span class="flower-icon">✾</span>
+            </div>
+            <div class="content">
+                <h3>The Saint Louis Social</h3>
+                <p>Inspired by the Gateway City’s botanical gardens. A sophisticated crowd-pleaser featuring local artisanal pairings.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 3 -->
+        <article class="product-card">
+            <div class="image-placeholder" style="background-color: #f9f7fd;">
+                <span class="flower-icon">❁</span>
+            </div>
+            <div class="content">
+                <h3>The Midnight Affair</h3>
+                <p>Designed for the cocktail hour. Delicate botanicals and complex flavors that pair perfectly with a midnight pour.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+
+        <!-- Collection Item 4 -->
+        <article class="product-card">
+            <div class="image-placeholder" style="background-color: #fdf7f7;">
+                <span class="flower-icon">❀</span>
+            </div>
+            <div class="content">
+                <h3>The Petite Reese</h3>
+                <p>Intimate elegance. A perfectly balanced selection for two, curated with the same grand artistry in a compact form.</p>
+                <a href="#" class="btn">Enquire</a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="floral-strip">❀ 🌿 ❀ 🌿 ❀</div>
+        <div class="footer-logo">CHARCUTEREESE</div>
+        <p style="font-size: 0.85rem; opacity: 0.6; letter-spacing: 2px;">ST. LOUIS, MISSOURI | EST. 2026</p>
+    </footer>
+
+</body>
+</html>
